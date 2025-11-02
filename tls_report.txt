@@ -1,0 +1,23 @@
+TLS handshake
+
+The TLS handshake is the mechanism used to establish a secure channel between a client and a server.
+At the beginning of the process, the client sends a "Client Hello" message, indicating the TLS versions, cipher suites, and extensions supported by it.
+In turn, the server replies with a "Server Hello," making the choice regarding the TLS version and the cipher suite. Along with that, it sends out its digital certificate as evidence of its identity.
+After that, the two partners do a key exchange (often via Diffie-Hellman) to get a common session key.
+The last step consists of both parties sending "Finished" messages to signal that everything is in order, and thus the secure, encrypted communication is initiated.
+
+
+MITM protection mechanisms 
+
+TLS ensures user security against man-in-the-middle attacks through multiple channels:
+Certificate validation: The browser verifies that the server’s certificate is granted by a reliable Certificate Authority (CA).
+Digital signatures: CAs sign certificates to guarantee no alterations have taken place.
+Encryption: Symmetric keys are used to encrypt all communication when the handshake is completed.
+Integrity checks: Message Authentication Codes (MACs) guarantee that data cannot be altered during transmission without being detected.
+
+
+TLS application in websites 
+
+Our browsers universally does the TLS handshake while visiting an HTTPS site before giving any personal or confidential information. 
+After the session key is created, everything including passwords, credit card numbers, and input from forms is encrypted. 
+The lock symbol in the browser confirms that the communication is secure and that the website's certificate is both legitimate and reliable.
